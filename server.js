@@ -21,14 +21,17 @@ app.use(bodyParser.json());
 
 const {
   TWILIO_ACCOUNT_SID,
-  TWILIO_AUTH_TOKEN,
+  TWILIO_API_KEY,
+  TWILIO_API_SECRET,
   TWILIO_PHONE_NUMBER,
   ANTHROPIC_API_KEY,
   OWNER_PHONE_NUMBER, // business owner's cell, gets notified of qualified leads
   PORT = 3000,
 } = process.env;
 
-const twilioClient = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
+const twilioClient = twilio(TWILIO_API_KEY, TWILIO_API_SECRET, {
+  accountSid: TWILIO_ACCOUNT_SID,
+});
 const anthropic = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
 
 // ---- In-memory conversation store ----
